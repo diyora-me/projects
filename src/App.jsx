@@ -114,15 +114,77 @@ export default function App() {
           <p className="text-gray-500 mt-6 leading-7 max-w-md">Travel is more than visiting places. It's about creating memories,discovering cultures and experiencing the beauty of our world.</p>
           <a href="#destinations" className="inline-block mt-8 bg-orange-500 text-white px-8 py-4 rounded-full hover:bg-orange-600 transition">Explore destinations →</a>
         </div>
+
+        <div className="relative">
+          <img src={image4} alt="" className="w-full h-130 object-cover object-center rounded-3xl" />
+          <div className="absolute bottom-5 left-5 bg-white p-4 rounded-2xl shadow-lg">
+            <p className="text-sm text-gray-500">Your next journey</p>
+            <h3 className="font-bold text-lg">Starts here ✈️</h3>
+          </div>
+        </div>
       </section>
 
-      <div className="relative">
-        <img src={image4} alt="" className="w-full h-130 object-cover object-center rounded-3xl" />
-        <div className="absolute bottom-5 left-5 bg-white p-4 rounded-2xl shadow-lg">
-          <p className="text-sm text-gray-500">Your next journey</p>
-          <h3 className="font-bold text-lg">Starts here ✈️</h3>
+      <section id="destinations" className="px-8 py-16">
+        <div className="text-center mb-12">
+          <p className="text-orange-500 font-semibold tracking-widest text-sm">TOP DESTINATIONS</p>
+          <h2 className="text-4xl font-bold mt-3">Popular places</h2>
+          <p className="text-gray-500 mt-3">Find the perfect destination for your next trip.</p>
         </div>
-      </div>
+        <div className="grid grid-cols-3 gap-8">
+          {places.map((place) => (
+            <div key={place.id} className="bg-neutral-800 rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition">
+              <img src={place.image} alt={place.name} className="w-full h-64 object-cover" />
+              <div className="p-6">
+                <div className="flex justify-between items-center">
+                  <h3 className="text-2xl font-bold">{place.name}</h3>
+                  <span className="text-orange-500 font-bold">{place.price}</span>
+                </div>
+                <p className="text-gray-500 mt-2">📍 {place.country}</p>
+                <button onClick={() => {
+                  setDestination(place.name)
+                  document.getElementById("booking").scrollIntoView({ behavior: "smooth" })
+                }} className="w-full mt-6 bg-[#222] text-white py-3 rounded-xl hover:bg-orange-500 transition">Book Now →</button>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section id="booking" className="px-16 py-16">
+        <div className="max-w-2xl mx-auto bg-neutral-800 rounded-3xl p-12 shadow-sm">
+          <div className="text-center mb-8">
+            <p className="text-orange-500 font-semibold tracking-widest text-sm">PLAN YOUR JOURNEY</p>
+            <h2 className="text-3xl font-bold mt-3">Book your trip</h2>
+            <p className="text-gray-500 mt-2">Fill in the form and start your adventure.</p>
+          </div>
+          <form onSubmit={addBooking} className="space-y-5">
+
+            <div>
+              <label className="block mb-2 font-medium">Your name</label>
+              <input type="text" value={name} onChange={(e) => setName(e.target.value)} placeholder="Enter your name" className="w-full border border-gray-200 rounded-xl p-4 outline-none focus:border-orange-500" />
+            </div>
+
+            <div>
+              <label className="block mb-2 font-medium">Email address</label>
+              <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Enter your email" className="w-full border border-gray-200 rounded-xl p-4 outline-none focus:border-orange-500" />
+            </div>
+            <div>
+              <label className="block mb-2 font-medium">Choose destination</label>
+              <select value={destination} onChange={(e) => setDestination(e.target.value)} className="bg-black text-white w-full border border-gray-200 rounded-xl p-4 outline-none focus:border-orange-500">
+                <option value="">Select a destination</option>
+                {places.map((place) => (
+                  <option key={place.id} value={place.name}>
+                    {place.name}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <button type="submit" className="w-full bg-orange-500 text-white py-4 rounded-xl font-semibold hover:bg-orange-600 transition">Confirm Booking →</button>
+          </form>
+        </div>
+      </section>
+
     </div>
+
   )
 }
