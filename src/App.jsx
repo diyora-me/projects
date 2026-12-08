@@ -13,20 +13,20 @@ export default function App() {
       id: 1,
       name: "Dushanbe",
       country: "Tajikistan",
-      cost: "300$",
+      price: "300$",
       image: image1
     },
     {
       id: 2,
       name: "Paris",
       country: "France",
-      cost: "500$",
+      price: "500$",
       image: image2
     }, {
       id: 3,
       name: "London",
       country: "UK",
-      cost: "700$",
+      price: "700$",
       image: image3
     }
   ]
@@ -38,7 +38,7 @@ export default function App() {
   const getBookings = async () => {
     try {
       const res = await axios.get(`${URL}.json`)
-      const data = Object.entries(res.data || {}).map((id, value) => ({
+      const data = Object.entries(res.data || {}).map(([id, value]) => ({
         id,
         ...value
       }))
@@ -55,7 +55,9 @@ export default function App() {
   const addBooking = async (e) => {
     e.preventDefault()
 
-    if (!name.trim || !email.trim || !destination.trim) {
+    if (!name.trim() || !email.trim() || !destination.trim(
+
+    )) {
       alert("Please fill all fields!")
       return
     }
@@ -93,7 +95,8 @@ export default function App() {
 
   return (
 
-    <div className='h-screen bg-black text-white'>
+    <div className='bg-black text-white'>
+
       <nav className="flex items-center justify-between px-8 md:px-16 py-6">
         <h1 className="text-2xl font-bold tracking-wide">
           Dream<span className="text-orange-500">Trip.</span>
@@ -124,7 +127,7 @@ export default function App() {
         </div>
       </section>
 
-      <section id="destinations" className="px-8 py-16">
+      <section id="destinations" className="px-8 py-16 bg-black">
         <div className="text-center mb-12">
           <p className="text-orange-500 font-semibold tracking-widest text-sm">TOP DESTINATIONS</p>
           <h2 className="text-4xl font-bold mt-3">Popular places</h2>
@@ -184,6 +187,31 @@ export default function App() {
         </div>
       </section>
 
+      <section id="bookings" className="px-8 md:px-16 py-16 ">
+        <div className="mb-10 text-center">
+          <p className="text-orange-500 font-semibold tracking-widest text-sm">YOUR JOURNEYS</p>
+          <h2 className="text-4xl font-bold mt-3">My Bookings</h2>
+          <p className="text-gray-500 mt-3">Manage your upcoming adventures.</p>
+        </div>
+        <div className="grid md:grid-cols-2 gap-6">
+          {bookings.map((booking) => (
+            <div key={booking.id} className="bg-neutral-800 p-6 rounded-2xl flex justify-between items-center">
+              <div>
+                <h3 className="text-xl font-bold">{booking.destination}</h3>
+                <p className="text-gray-400 mt-1">{booking.name}</p>
+                <p className="text-gray-500 text-sm">{booking.email}</p>
+              </div>
+              <button onClick={() => deleteBooking(booking.id)} className="text-red-400 hover:text-red-500 font-medium">Delete</button>
+            </div>
+          ))}
+        </div>
+        {bookings.length === 0 && (
+          <p className="text-gray-500 text-center py-8">You haven't booked any trips yet.</p>
+        )}
+      </section>
+      <footer className="text-center py-8 border-t border-neutral-800">
+        <p className="text-gray-500 text-sm">© 2026 DreamTrip. All rights reserved.</p>
+      </footer>
     </div>
 
   )
